@@ -1,0 +1,6 @@
+{
+  "name": "Lexium Hub",
+  "description": "Hub Educacional com IA para diagnósticos psicopedagógicos e acompanhamento de fluência leitora, matemática, bilíngue e triagens cognitivas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

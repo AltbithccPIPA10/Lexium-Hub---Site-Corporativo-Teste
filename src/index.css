@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-lexium-navy: #08142e;
+  --color-lexium-navy2: #020b18;
+  --color-lexium-blue: #215cff;
+  --color-lexium-purple: #7b4dff;
+  --color-lexium-green: #10b981;
+  --color-lexium-orange: #ff6a00;
+  --color-lexium-cyan: #00d4ff;
+  --color-lexium-bg-clear: #f8fbff;
+  --color-lexium-gray-light: #edf2f7;
+  --color-lexium-muted: #5d6b82;
+  --color-lexium-line: #e2e8f0;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-[#08142e];
+    background-color: #FAFBFD;
+    background-image: 
+      radial-gradient(circle at 10% 10%, rgba(33, 92, 255, 0.02) 0%, transparent 45%),
+      radial-gradient(circle at 90% 20%, rgba(123, 77, 255, 0.03) 0%, transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(0, 212, 255, 0.02) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glow-blue {
+    box-shadow: 0 0 25px -5px rgba(33, 92, 255, 0.45);
+  }
+  .glow-purple {
+    box-shadow: 0 0 25px -5px rgba(123, 77, 255, 0.4);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 25px -5px rgba(0, 212, 255, 0.35);
+  }
+  .glassmorphism {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+  }
+  .glassmorphism-dark {
+    background: rgba(8, 20, 46, 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(200%); }
+}
+
+.animate-slow-gradient {
+  background-size: 200% 200%;
+  animation: gradient 12s ease infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 1.8s infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* High Contrast Mode for low vision accessibility */
+html {
+  scroll-behavior: smooth;
+}
+
+body.dark-contrast, 
+body.dark-contrast #lexium-landing-portal,
+body.dark-contrast #lexium-landing-portal * {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+body.dark-contrast a, 
+body.dark-contrast a *,
+body.dark-contrast button,
+body.dark-contrast button *,
+body.dark-contrast input,
+body.dark-contrast textarea {
+  color: #ffff00 !important;
+  border-color: #ffff00 !important;
+  background-color: #000000 !important;
+}
+
+body.dark-contrast button:hover,
+body.dark-contrast a:hover {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+}
+
+body.dark-contrast button:hover *,
+body.dark-contrast a:hover * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+body.dark-contrast svg,
+body.dark-contrast svg * {
+  stroke: #ffff00 !important;
+}
+
